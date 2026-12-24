@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rahimo Transport : cars Ouagadougou, Bobo, Banfora, Abidjan, Lomé</title>
+<meta name="description" content="Horaires, tarifs et réservation des cars Rahimo Transport au départ de Ouagadougou, Bobo-Dioulasso, Abidjan et Lomé. G8 VVIP, colis, transfert d'argent et location d'autocars.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#e3140c">
+<link rel="icon" href="img/embleme.png">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="evite" href="#contenu">Aller au contenu</a>
+
+<header class="tete" id="tete">
+  <a class="logo" href="#accueil" aria-label="Rahimo Transport, accueil"><img src="img/embleme.png" alt="" width="46" height="46"><img class="mot" src="img/mot-rouge.png" alt="" width="118" height="45"></a>
+  <nav class="menu" id="menu" aria-label="Menu principal">
+    <button class="fermer" id="fermer" type="button" aria-label="Fermer le menu">×</button>
+    <a href="#g8">Le G8</a>
+    <a href="#destinations">Destinations</a>
+    <a href="#horaires">Horaires</a>
+    <a href="#services">Services</a>
+    <a href="#compagnie">La compagnie</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="btn plein" href="#horaires">Réserver</a>
+  <button class="ouvrir" id="ouvrir" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+</header>
+
+<canvas id="monde" aria-hidden="true"></canvas>
+<div class="secours" aria-hidden="true"></div>
+
+<main id="contenu">
+
+<section class="accueil" id="accueil" data-plan="accueil">
+  <div class="accueil-texte">
+    <h1><span class="ligne"><span>Le plaisir</span></span> <span class="ligne"><span>de prendre</span></span> <span class="ligne"><span>la route</span></span></h1>
+    <p>Ouagadougou, Bobo, Banfora, Abidjan, Lomé&nbsp;: montez à bord d'autocars climatisés, équipés et entretenus pour les longues distances.</p>
+    <p class="actions"><a class="btn plein grand" href="#horaires">Réserver un voyage</a><a class="btn trait grand" href="#g8">Découvrir le G8</a></p>
+  </div>
+  <a class="prochain" href="#horaires" id="prochain">
+    <span class="p-titre">Prochain départ Ouaga → Bobo</span>
+    <strong id="p-heure">Voir les horaires</strong>
+    <span id="p-attente">Tous les jours</span>
+  </a>
+</section>
+
+<div class="bande" aria-hidden="true"><p id="bande">Ouagadougou <i>›</i> Boromo <i>›</i> Bobo-Dioulasso <i>›</i> Banfora <i>›</i> Ouangolo <i>›</i> Bouaké <i>›</i> Yamoussoukro <i>›</i> Abidjan <i>›</i> Lomé <i>›</i> Ouagadougou <i>›</i> Boromo <i>›</i> Bobo-Dioulasso</p></div>
+
+<div id="g8" class="g8">
+  <section class="plan" data-plan="face">
+    <div class="carte">
+      <h2>Voici le G8</h2>
+      <p>Carrosserie Marcopolo, châssis Volvo B430R, livrée Rahimo Prestige. Le car haut de gamme de la flotte relie Ouagadougou à Bobo-Dioulasso et à Abidjan.</p>
+      <div class="vues" role="group" aria-label="Choisir une vue du car">
+        <button type="button" data-angle="0" aria-pressed="true">Avant</button>
+        <button type="button" data-angle="-1.17" aria-pressed="false">Profil</button>
+        <button type="button" data-angle="-2.7" aria-pressed="false">Arrière</button>
+        <button type="button" id="phares" aria-pressed="false">Phares</button>
+      </div>
+      <p class="astuce">Faites glisser le car pour le tourner.</p>
+    </div>
+  </section>
+  <section class="plan" data-plan="profil">
+    <div class="carte">
+      <h2>Équipé pour les longues heures</h2>
+      <ul class="equip">
+        <li><b>Climatisation</b> dans tous les autocars</li>
+        <li><b>Ports USB</b> pour recharger les téléphones</li>
+        <li><b>Écran individuel</b> à bord des G8 VIP et VVIP</li>
+        <li><b>Réfrigérateur</b> et vidéo à bord</li>
+      </ul>
+    </div>
+  </section>
+  <section class="plan" data-plan="arriere">
+    <div class="carte">
+      <h2>Suivi pendant tout le trajet</h2>
+      <p>Une ceinture à chaque place assise, des caméras à l'intérieur et la géolocalisation de chaque car. L'entretien est piloté par un logiciel maison, avec un objectif affiché à l'atelier&nbsp;: zéro panne.</p>
+    </div>
+  </section>
+</div>
+
+<section class="cabine" aria-labelledby="t-cabine">
+  <figure class="grande"><img src="img/siege.webp" alt="Fauteuil rouge et gris du G8 VVIP, repose-jambes déployé" width="1500" height="999" loading="lazy"></figure>
+  <div class="cabine-texte">
+    <h2 id="t-cabine">Un fauteuil qui s'allonge, un écran devant soi</h2>
+    <blockquote><p>«&nbsp;C'est fabuleux, le confort dépasse certains avions.&nbsp;»</p><cite>Commentaire publié sur la page Facebook de Rahimo, avril 2026, ligne Bobo – Abidjan</cite></blockquote>
+  </div>
+  <figure class="p1"><img src="img/allonge.webp" alt="Voyageur allongé dans un fauteuil du G8, jambes étendues" width="900" height="1212" loading="lazy"></figure>
+  <figure class="p2"><img src="img/ecran.webp" alt="Écran individuel au dos d'un siège, aux couleurs de Rahimo" width="1200" height="904" loading="lazy"></figure>
+  <figure class="p3"><img src="img/cabine.webp" alt="Cabine du G8 de nuit, écrans allumés à chaque rangée" width="1500" height="1129" loading="lazy"></figure>
+</section>
+
+<section class="voyage" id="destinations" data-plan="voyage" aria-labelledby="t-dest">
+  <div class="carte large">
+    <h2 id="t-dest">Où allez-vous&nbsp;?</h2>
+    <div class="villes" role="group" aria-label="Choisir une ville" id="villes"></div>
+    <div class="ville" id="ville" aria-live="polite">
+      <h3>Ouagadougou</h3>
+      <p>Le siège, avenue des Arts, à Kalgondin. Départs aussi des gares de Tanghin et Wayalgin, et de l'escale de Pissy.</p>
+    </div>
+  </div>
+</section>
+
+<section class="horaires" id="horaires" aria-labelledby="t-hor">
+  <div class="h-tete">
+    <h2 id="t-hor">Votre départ</h2>
+    <p>Choisissez votre trajet, puis envoyez la demande à l'agence sur WhatsApp. Elle vous confirme la place et le tarif.</p>
+  </div>
+  <form class="trajet" id="trajet" novalidate>
+    <div class="champ"><label for="de">Départ</label><select id="de" name="de"></select></div>
+    <button class="inverse" id="inverse" type="button" aria-label="Inverser départ et arrivée"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
+    <div class="champ"><label for="vers">Arrivée</label><select id="vers" name="vers"></select></div>
+    <div class="champ"><label for="jour">Date</label><input id="jour" name="jour" type="date"></div>
+    <div class="champ court"><label for="places">Voyageurs</label><select id="places" name="places"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option value="7 ou plus">7 ou plus</option></select></div>
+  </form>
+  <div class="tableau" id="tableau" aria-live="polite"><p class="vide">Appelez le +226 64 86 37 55 pour connaître les départs du jour.</p></div>
+  <p class="source">Horaires et tarifs indicatifs en francs CFA, relevés sur le site et la page Facebook de Rahimo (jusqu'en septembre 2026). L'agence confirme avant paiement.</p>
+</section>
+
+<section class="services" id="services" aria-labelledby="t-serv">
+  <figure><img src="img/gare.webp" alt="Cars Rahimo Prestige à l'escale, entourés de vendeuses et de voyageurs" width="1500" height="1129" loading="lazy"></figure>
+  <div>
+    <h2 id="t-serv">Bien plus qu'un billet</h2>
+    <ul class="liste">
+      <li><h3>Courrier et colis</h3><p>Des centaines de colis livrés chaque jour vers les villes desservies, au Burkina et dans la sous-région.</p><a href="#contact" data-sujet="Courrier et colis">Envoyer un colis</a></li>
+      <li><h3>Location d'autocars</h3><p>Minibus de 35 places, grands bus de 49 et 51 places. Une option pour les écoles et universités, une autre pour les entreprises et institutions.</p><a href="#contact" data-sujet="Location d'autocar">Demander un devis</a></li>
+      <li><h3>Transfert d'argent</h3><p>Entre les villes desservies, auprès du service clientèle de votre localité.</p><a href="#contact" data-sujet="Transfert d'argent">Se renseigner</a></li>
+      <li><h3>Chambres à Lomé</h3><p>Des chambres climatisées ou ventilées, à louer sur place pour votre séjour.</p><a href="#contact" data-sujet="Chambre à Lomé">Demander une chambre</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="compagnie" id="compagnie" aria-labelledby="t-comp">
+  <div class="fondateur">
+    <figure><img src="img/rahim.webp" alt="Rahim Ouédraogo, président-directeur général de Rahimo" width="900" height="1069" loading="lazy"></figure>
+    <div>
+      <h2 id="t-comp">Du terrain à la route</h2>
+      <p>Rahim Ouédraogo a porté le brassard de capitaine des Étalons du Burkina Faso et le maillot du FC Twente, aux Pays-Bas. Il a fondé Rahimo avec la même exigence&nbsp;: le travail, l'abnégation, le respect des engagements.</p>
+      <dl class="valeurs">
+        <div><dt>Probité</dt><dd>Faire ce que l'on dit, dans l'intérêt du client.</dd></div>
+        <div><dt>Excellence</dt><dd>Innover, anticiper, tenir la qualité et les délais.</dd></div>
+        <div><dt>Esprit d'équipe</dt><dd>Des dirigeants solidaires, des équipes responsables.</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="palmares">
+    <figure><img src="img/rahimo-fc.webp" alt="Le Rahimo FC fête son titre derrière une banderole « Fasofoot Ligue 1, champion saison 2025-2026 »" width="1400" height="583" loading="lazy"></figure>
+    <ul>
+      <li><b>Champion du Burkina</b>Rahimo FC, Fasofoot Ligue 1, saison 2025-2026. Le centre de formation existe depuis 2014.</li>
+      <li><b>Meilleur employeur</b>Trophée du secteur tertiaire, Conseil national du patronat burkinabè, 2022.</li>
+      <li><b>4,0 sur 5</b>sur Google, d'après 1&nbsp;819 avis (décembre 2026).</li>
+    </ul>
+  </div>
+</section>
+
+<section class="equipe" aria-labelledby="t-equ">
+  <h2 id="t-equ">Des visages au volant</h2>
+  <figure class="e1"><img src="img/conducteur.webp" alt="Conducteur Rahimo en polo jaune, au volant" width="900" height="1034" loading="lazy"><figcaption>Au moins quatre ans d'expérience comme conducteur permanent, et des formations régulières.</figcaption></figure>
+  <figure class="e2"><img src="img/embarquement.webp" alt="Agent Rahimo de Boromo à la porte d'un car Prestige" width="1500" height="1000" loading="lazy"><figcaption>Embarquement et accueil à chaque escale.</figcaption></figure>
+  <figure class="e3"><img src="img/equipage.webp" alt="Membre d'équipage dans l'allée centrale" width="900" height="928" loading="lazy"><figcaption>Un équipage présent à bord.</figcaption></figure>
+</section>
+
+<section class="final" data-plan="nuit" aria-labelledby="t-fin">
+  <div class="carte">
+    <h2 id="t-fin">On part quand&nbsp;?</h2>
+    <p>De jour comme de nuit, il y a un car pour Bobo.</p>
+    <p class="actions"><a class="btn plein grand" href="#horaires">Choisir mon départ</a></p>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="t-con">
+  <div class="c-forme">
+    <h2 id="t-con">Écrire à Rahimo</h2>
+    <p>Votre message s'ouvre dans WhatsApp, prêt à envoyer au +226&nbsp;77&nbsp;05&nbsp;20&nbsp;88.</p>
+    <form id="message" novalidate>
+      <div class="champ"><label for="sujet">Sujet</label><select id="sujet" name="sujet"><option>Réservation</option><option>Courrier et colis</option><option>Location d'autocar</option><option>Transfert d'argent</option><option>Chambre à Lomé</option><option>Autre demande</option></select></div>
+      <div class="champ"><label for="nom">Nom (facultatif)</label><input id="nom" name="nom" type="text" maxlength="80" autocomplete="name"></div>
+      <div class="champ"><label for="texte">Message (obligatoire)</label><textarea id="texte" name="texte" rows="5" maxlength="1000" required aria-describedby="err-texte"></textarea><p class="erreur" id="err-texte" role="alert"></p></div>
+      <button class="btn plein grand" type="submit">Ouvrir dans WhatsApp</button>
+    </form>
+  </div>
+  <div class="c-agences">
+    <h3>Burkina Faso</h3>
+    <ul>
+      <li><span>Ouagadougou, siège<small>Rue 30.73, avenue des Arts, Kalgondin</small></span><a href="tel:+22664863755">+226 64 86 37 55</a><a href="tel:+22625373701">+226 25 37 37 01</a></li>
+      <li><span>Ouagadougou, Tanghin</span><a href="tel:+22607210373">+226 07 21 03 73</a></li>
+      <li><span>Ouagadougou, Wayalgin</span><a href="tel:+22607210374">+226 07 21 03 74</a></li>
+      <li><span>Bobo-Dioulasso</span><a href="tel:+22664863756">+226 64 86 37 56</a><a href="tel:+22664863758">+226 64 86 37 58</a></li>
+      <li><span>Banfora</span><a href="tel:+22676624399">+226 76 62 43 99</a></li>
+    </ul>
+    <h3>Côte d'Ivoire et Togo</h3>
+    <ul>
+      <li><span>Abidjan</span><a href="tel:+2250759979697">+225 07 59 97 96 97</a><a href="tel:+2250759979609">+225 07 59 97 96 09</a></li>
+      <li><span>Lomé</span><a href="tel:+22870387838">+228 70 38 78 38</a></li>
+    </ul>
+    <p class="actions"><a class="btn trait" href="https://maps.app.goo.gl/9WePaRofNvV82gndA" target="_blank" rel="noopener noreferrer">Itinéraire vers le siège</a></p>
+    <h3>Vos bagages</h3>
+    <p>Au Burkina Faso&nbsp;: 2 bagages et 1 sac de moins de 25&nbsp;kg par voyageur. En Côte d'Ivoire&nbsp;: 1 bagage et 1 sac de moins de 25&nbsp;kg. Les bagages supplémentaires sont payants.</p>
+  </div>
+</section>
+</main>
+
+<footer class="pied">
+  <div class="pied-marque"><img src="img/mot-blanc.png" alt="Rahimo" width="210" height="80" loading="lazy"><p>Le plaisir de prendre la route.</p></div>
+  <nav aria-label="Voyager"><h2>Voyager</h2><a href="#horaires">Horaires et réservation</a><a href="#destinations">Destinations</a><a href="#g8">Le G8 VVIP</a></nav>
+  <nav aria-label="Rahimo"><h2>Rahimo</h2><a href="#services">Services</a><a href="#compagnie">La compagnie</a><a href="#contact">Agences et contact</a></nav>
+  <nav aria-label="Nous suivre"><h2>Nous suivre</h2><a href="https://www.facebook.com/rahimotransport/" target="_blank" rel="noopener noreferrer">Facebook, 69&nbsp;000 abonnés</a><a href="https://www.facebook.com/rahimotransport/reels/" target="_blank" rel="noopener noreferrer">Nos vidéos</a><a href="mailto:info@rahimotransport.com">info@rahimotransport.com</a></nav>
+  <p class="legal">Siège&nbsp;: 01 BP 4369 Ouagadougou 01, Burkina Faso. Ouvert tous les jours de 7&nbsp;h à 23&nbsp;h. Proposition de refonte, non encore validée par Rahimo Transport.</p>
+</footer>
+<script src="js/app.js" defer></script>
+</body>
+</html>
