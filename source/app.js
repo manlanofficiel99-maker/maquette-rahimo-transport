@@ -87,9 +87,17 @@ const plans = $$('[data-plan]'), bande = $('#bande'), tete = $('#tete'); let pla
 function defile() {
   const H = innerHeight, y = scrollY; let meilleur = null, aire = 0, prog = .5;
   for (const s of plans) { const r = s.getBoundingClientRect(), v = Math.min(r.bottom, H) - Math.max(r.top, 0); if (v > aire) { aire = v; meilleur = s; prog = Math.min(1, Math.max(0, (H - r.top) / (H + r.height))); } }
-  if (monde) { monde.actif(!!meilleur); if (meilleur) { const n = meilleur.dataset.plan; if (n !== planActif) { planActif = n; poserVue(0, true); } if (n === 'voyage') { const f = FICHES[fiche]; monde.plan(n, prog, f.a, f.r); monde.girouette(f.s); } else { monde.plan(n, prog); monde.girouette('RAHIMO PRESTIGE'); } } }
+  if (monde) { monde.actif(!!meilleur); if (meilleur) { const n = meilleur.dataset.plan; if (volet(n)) return; if (n !== planActif) { planActif = n; poserVue(0, true); } if (n === 'voyage') { const f = FICHES[fiche]; monde.plan(n, prog, f.a, f.r); monde.girouette(f.s); } else { monde.plan(n, prog); monde.girouette('RAHIMO PRESTIGE'); } } }
   if (!sobre) { const b = bande.getBoundingClientRect(); if (b.top < H && b.bottom > 0) bande.style.transform = `translateX(${-(H - b.top) * .75}px)`; }
   if (Math.abs(y - dernierY) > 6) { tete.classList.toggle('cache', y > dernierY && y > 240 && !$('#menu').classList.contains('ouvert')); dernierY = y; }
+}
+/* passage dehors / dedans : les bandes de la livrée balaient l'écran */
+let balaie = false, couvert = false; const bandes = [...$('#volet').children];
+function volet(n) {
+  if (sobre || couvert || (n === 'bord') === (planActif === 'bord')) return false;
+  if (!balaie) { balaie = true; bandes.forEach((b, i) => b.animate([{ transform: 'translateX(-130%) skewX(-18deg)' }, { transform: 'translateX(0) skewX(-18deg)', offset: .42 }, { transform: 'translateX(0) skewX(-18deg)', offset: .58 }, { transform: 'translateX(130%) skewX(-18deg)' }], { duration: 900, delay: i * 70, easing: 'cubic-bezier(.6,0,.3,1)', fill: 'backwards' }));
+    setTimeout(() => { couvert = true; defile(); couvert = false; }, 500); setTimeout(() => { balaie = false; defile(); }, 1150); }
+  return true;
 }
 let prevu = false; const planifier = () => { if (!prevu) { prevu = true; requestAnimationFrame(() => { prevu = false; defile(); }); } };
 addEventListener('scroll', planifier, { passive: true }); addEventListener('resize', planifier);
@@ -99,6 +107,13 @@ const vues = $$('[data-angle]'), phares = $('#phares');
 function poserVue(a, muet) { vues.forEach(b => b.setAttribute('aria-pressed', +b.dataset.angle === a)); if (phares.getAttribute('aria-pressed') === 'true' && muet) { phares.setAttribute('aria-pressed', 'false'); monde?.phares(false); } if (!muet) monde?.orienter(a); }
 vues.forEach(b => b.addEventListener('click', () => poserVue(+b.dataset.angle)));
 phares.addEventListener('click', () => { const v = phares.getAttribute('aria-pressed') !== 'true'; phares.setAttribute('aria-pressed', v); monde?.phares(v); });
+/* klaxon : deux coups d'avertisseur à air, fabriqués par le navigateur */
+let son = null; $('#klaxon').addEventListener('click', () => { monde?.clin();
+  try { son ??= new AudioContext(); son.resume(); const f = son.createBiquadFilter(), g = son.createGain(), t0 = son.currentTime + .02; f.type = 'lowpass'; f.frequency.value = 1900; g.gain.value = 0; f.connect(g).connect(son.destination);
+    [[0, .28], [.42, .62]].forEach(([d, l]) => { g.gain.setValueAtTime(0, t0 + d); g.gain.linearRampToValueAtTime(.13, t0 + d + .035); g.gain.setValueAtTime(.13, t0 + d + l - .08); g.gain.linearRampToValueAtTime(0, t0 + d + l); });
+    [233, 294, 349].forEach((hz, i) => { const o = son.createOscillator(); o.type = 'sawtooth'; o.frequency.setValueAtTime(hz * .97, t0); o.frequency.linearRampToValueAtTime(hz, t0 + .07); o.detune.value = i * 5 - 5; o.connect(f); o.start(t0); o.stop(t0 + 1.1); }); } catch { /* pas de son sur cet appareil */ } });
+/* prochain G8 : le tableau s'ouvre sur la bonne date */
+$('#g8-date').addEventListener('click', () => { const l = LIGNES.find(x => x.g8), n = maintenant(); let d = new Date(n.iso + 'T12:00:00Z'); if (min(l.h[0]) <= n.m) d.setUTCDate(d.getUTCDate() + 1); while (!l.j.includes(d.getUTCDay())) d.setUTCDate(d.getUTCDate() + 1); de.value = l.de; vers.value = l.vers; jour.value = d.toISOString().slice(0, 10); departs(); });
 let glisse = null; plans.forEach(s => { s.addEventListener('pointerdown', e => { if (e.button || e.target.closest('a,button,.carte,.accueil-texte')) return; glisse = e.clientX; }); });
 addEventListener('pointermove', e => { if (glisse == null) return; monde?.tourner((glisse - e.clientX) * .0055); glisse = e.clientX; });
 ['pointerup', 'pointercancel', 'blur'].forEach(n => addEventListener(n, () => glisse = null));
@@ -128,4 +143,4 @@ $('#message').addEventListener('submit', e => { e.preventDefault(); const t = te
 
 /* ---------- Démarrage de la 3D ---------- */
 montrer(0);
-(async () => { try { await Promise.all(['800 20px Archivo', 'italic 900 20px Archivo'].map(f => document.fonts.load(f))); monde = await lancerScene($('#monde'), { sobre }); racine.classList.add('pret'); defile(); if (location.hostname === 'localhost') window.__monde = monde; } catch (e) { racine.classList.add('sans3d'); console.warn('3D indisponible', e); } })();
+(async () => { try { await Promise.all(['800 20px Archivo', 'italic 900 20px Archivo'].map(f => document.fonts.load(f))); monde = await lancerScene($('#monde'), { sobre }); racine.classList.add('pret'); defile(); if (location.hostname === 'localhost') window.__monde = monde; } catch (e) { racine.classList.remove('avant-jour'); racine.classList.add('sans3d'); console.warn('3D indisponible', e); } })();

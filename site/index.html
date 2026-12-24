@@ -12,6 +12,7 @@
 <link rel="icon" href="img/embleme.png">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
+<script src="js/debut.js"></script>
 </head>
 <body>
 <a class="evite" href="#contenu">Aller au contenu</a>
@@ -33,6 +34,7 @@
 
 <canvas id="monde" aria-hidden="true"></canvas>
 <div class="secours" aria-hidden="true"></div>
+<div class="volet" id="volet" aria-hidden="true"><i></i><i></i><i></i></div>
 
 <main id="contenu">
 
@@ -61,6 +63,7 @@
         <button type="button" data-angle="-1.17" aria-pressed="false">Profil</button>
         <button type="button" data-angle="-2.7" aria-pressed="false">Arrière</button>
         <button type="button" id="phares" aria-pressed="false">Phares</button>
+        <button type="button" id="klaxon">Klaxon</button>
       </div>
       <p class="astuce">Faites glisser le car pour le tourner.</p>
     </div>
@@ -83,6 +86,12 @@
     </div>
   </section>
 </div>
+
+<section class="bord" data-plan="bord" aria-labelledby="t-bord">
+  <div class="etape"><div class="carte"><h2 id="t-bord">Montez à bord</h2><p>Faites défiler pour avancer dans l'allée, glissez pour regarder autour de vous.</p></div></div>
+  <div class="etape"><div class="carte"><h2>Un écran par fauteuil</h2><p>Devant vous, l'écran. Derrière la vitre, la savane qui défile.</p></div></div>
+  <div class="etape"><div class="carte"><h2>Un de ces fauteuils vous attend</h2><p>Le G8 VVIP relie Ouagadougou à Bobo-Dioulasso le vendredi et le dimanche.</p><p class="actions"><a class="btn plein grand" id="g8-date" href="#horaires">Voir le prochain G8</a></p></div></div>
+</section>
 
 <section class="cabine" aria-labelledby="t-cabine">
   <figure class="grande"><img src="img/siege.webp" alt="Fauteuil rouge et gris du G8 VVIP, repose-jambes déployé" width="1500" height="999" loading="lazy"></figure>

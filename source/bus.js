@@ -182,9 +182,9 @@ export async function creerBus({ leger, aniso }) {
   const spot = new THREE.SpotLight(0xffe9bd, 0, 45, .42, .7, 1.2); spot.position.set(7, 1.3, 0); spot.target.position.set(22, 0, 0); bus.add(spot, spot.target);
 
   return {
-    objet: bus,
+    objet: bus, mot,
     rouler(t, d) { roues.forEach(([r, c]) => { r.rotation.y = -c * d / .53; }); caisse.position.y = Math.sin(t * 5.1) * .008 + Math.sin(t * 2.3) * .01; caisse.rotation.x = Math.sin(t * 1.7) * .0035; },
-    nuit(v) { flancs.forEach(m => m.emissiveIntensity = v * .85); halos.forEach(h => h.material.opacity = v); matPhare.opacity = v * .07; spot.intensity = v * 260; mats[2].emissive.set(0xffffff); mats[2].emissiveMap = texFace; mats[2].emissiveIntensity = .06 + v * .22; },
+    nuit(v, ph = v) { flancs.forEach(m => m.emissiveIntensity = v * .85); halos.forEach(h => h.material.opacity = ph); matPhare.opacity = ph * .07 * v; spot.intensity = ph * v * 260; mats[2].emissive.set(0xffffff); mats[2].emissiveMap = texFace; mats[2].emissiveIntensity = .06 + v * .22; },
     ligne(txt) { peindreFace(img, facade, txt); texFace.needsUpdate = true; }
   };
 }

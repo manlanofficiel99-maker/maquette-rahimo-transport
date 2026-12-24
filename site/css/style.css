@@ -47,8 +47,8 @@ main,.pied{position:relative;z-index:1}
 
 /* plans 3D */
 .plan,.final,.voyage{min-height:118vh;min-height:118svh;display:flex;align-items:center;padding:110px var(--marge) 60px;touch-action:pan-y}
-.carte{background:#fff;width:min(480px,100%);padding:clamp(24px,3vw,42px);padding-right:calc(clamp(24px,3vw,42px) + 14px);clip-path:polygon(0 0,100% 0,calc(100% - var(--biais)) 100%,0 100%)}
-.carte h2{font-size:clamp(2rem,3.5vw,3.3rem);margin-bottom:.4em}.carte.large{width:min(560px,100%)}
+.carte{background:#fff;width:min(30rem,100%);padding:clamp(24px,3vw,42px);padding-right:calc(clamp(24px,3vw,42px) + 14px);clip-path:polygon(0 0,100% 0,calc(100% - var(--biais)) 100%,0 100%)}
+.carte h2{font-size:clamp(2rem,3.5vw,3.3rem);margin-bottom:.4em}.carte.large{width:min(35rem,100%)}
 .vues,.villes{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .vues button,.villes button{background:#fff;color:inherit;border:2px solid var(--encre);border-radius:5px;padding:0 16px;font-weight:700;cursor:pointer}
 .vues button:hover,.villes button:hover{background:#fff1a8}.vues [aria-pressed=true],.villes [aria-pressed=true]{background:var(--encre);color:#fff}
@@ -144,3 +144,29 @@ select,input,textarea{width:100%;font:inherit;font-size:1.0625rem;color:inherit;
 @media(max-height:720px) and (min-width:821px){h1{font-size:clamp(2.7rem,10.5vh,4.6rem)}.accueil{padding-top:92px;padding-bottom:20px;gap:16px}.accueil-texte>p:not(.actions){max-width:23em;font-size:1rem;margin:.8em 0 1em}}
 @media(min-width:2000px){html{font-size:125%}}
 @media(max-width:820px){.secours{background:linear-gradient(rgba(255,246,207,.96) 50%,rgba(255,246,207,0) 75%),url(../img/g8-gare.webp) 60% 100%/auto 60% no-repeat,#d9a184}}
+
+/* ouverture : phares dans la nuit, puis lever du jour */
+body{transition:background 1.2s}.avant-jour body{background:#0b1030;transition:none}
+.accueil-texte{transition:color 1.1s}.avant-jour .accueil-texte{color:#fff;transition:none}.accueil .trait{transition:background 1s,color .2s,border-color 1s}.avant-jour .accueil .trait{background:rgba(11,16,48,.5)}
+
+/* bandes de la livrée entre l'extérieur et la cabine */
+.volet{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}.volet i{position:absolute;inset:-2% -30%;transform:translateX(-130%);background:var(--jaune)}.volet i:nth-child(2){background:var(--rouge)}.volet i:nth-child(3){background:var(--vin)}
+
+/* visite de la cabine */
+.bord{cursor:grab;touch-action:pan-y}.bord:active{cursor:grabbing}.etape{min-height:115vh;min-height:115svh;display:flex;align-items:flex-end;padding:110px var(--marge) 9vh}.bord .carte{width:min(27rem,100%)}.bord .carte h2{font-size:clamp(1.8rem,2.8vw,2.7rem)}.bord .actions{margin-top:20px}
+@media(max-width:820px){.etape{padding:90px 0 0}}
+
+/* tablettes et fenêtres presque carrées : titre sur deux lignes, boutons à leur taille */
+@media(min-width:560px) and (max-width:1080px) and (max-aspect-ratio:21/20){.accueil .ligne{display:inline-block;vertical-align:top}.accueil-texte{max-width:none}.accueil .btn{width:auto}.accueil .trait{display:inline-flex}.accueil h1{font-size:clamp(2.75rem,8.4vw,5rem)}.prochain{width:auto}}
+
+/* extrêmes : très petits téléphones, paysage, 4K. Le car garde toujours sa part d'écran */
+@media(max-width:820px){.plan,.final,.voyage{padding-top:46vh;padding-top:46svh}.ville{min-height:0;margin-top:16px}}
+@media(max-width:340px){.accueil-texte>p:not(.actions){display:none}h1{font-size:2.45rem}.accueil-texte h1{margin-bottom:.45em}}
+@media(max-width:400px) and (max-height:700px){.carte,.carte.large{padding-top:40px;padding-bottom:20px}.villes{gap:8px;margin-top:12px}.villes button{padding:0 11px}}
+@media(max-height:480px) and (min-width:600px){
+  .accueil{gap:10px;padding-top:70px;padding-bottom:10px}h1{font-size:2.35rem}.accueil .btn.grand{min-height:48px}.prochain{padding-block:9px}
+  .plan,.final,.voyage{align-items:center;padding:74px var(--marge) 14px}.etape{padding:74px var(--marge) 14px}
+  .carte,.carte.large,.bord .carte{width:min(56vw,30rem);padding:16px 40px 16px 20px;font-size:.95rem;line-height:1.4;clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%)}.carte h2,.bord .carte h2{font-size:1.45rem}
+  .vues,.villes{margin-top:10px}.vues button,.villes button{padding:0 9px;min-height:44px}.astuce{display:none}.equip li{padding:7px 0}.ville{margin-top:10px}.ville h3{font-size:1.15rem;margin:0}.arrets{margin-top:6px}.ville .prix{margin:4px 0 8px}.bord .actions{margin-top:10px}
+}
+@media(min-width:3000px) and (min-height:1600px){html{font-size:175%}}

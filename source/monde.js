@@ -51,6 +51,7 @@ export const AMBIANCES = {
   matin:   { haut: C('#4db4ea'), bas: C('#fff0cb'), soleil: C('#ffe3b0'), ps: V(14, 15, 16), is: 3.0, hc: C('#cfe8ff'), hs: C('#c9784a'), ih: 1.35, sol: C('#d9713a'), env: .5, nuit: 0 },
   jour:    { haut: C('#2f8fcf'), bas: C('#e4f3fa'), soleil: C('#fff3da'), ps: V(6, 20, 13), is: 3.2, hc: C('#dff0ff'), hs: C('#c58255'), ih: 1.6, sol: C('#d17a47'), env: .55, nuit: 0 },
   bobo:    { haut: C('#e8743a'), bas: C('#ffd58a'), soleil: C('#ffc477'), ps: V(-10, 9, 15), is: 3.0, hc: C('#ffd9ae'), hs: C('#a4512c'), ih: 1.3, sol: C('#c9602f'), env: .45, nuit: .1 },
+  bord:    { haut: C('#e98a4c'), bas: C('#ffe0a6'), soleil: C('#ffd6a0'), ps: V(-8, 8, 15), is: 3.4, hc: C('#fff1dc'), hs: C('#d9b596'), ih: 2.3, sol: C('#cf7a45'), env: .75, nuit: 0 },
   banfora: { haut: C('#3aa6c9'), bas: C('#e6f7dd'), soleil: C('#fff6d8'), ps: V(8, 18, 12), is: 3.0, hc: C('#e2f7ff'), hs: C('#7b9a4a'), ih: 1.7, sol: C('#8fae52'), env: .55, nuit: 0 },
   abidjan: { haut: C('#1d1b4b'), bas: C('#f0806a'), soleil: C('#ffb08a'), ps: V(-12, 8, 14), is: 1.5, hc: C('#8f8fd0'), hs: C('#5a3b46'), ih: 1.25, sol: C('#6b5a55'), env: .5, nuit: .85 },
   lome:    { haut: C('#1c93c4'), bas: C('#d6f6f1'), soleil: C('#fffbe6'), ps: V(9, 19, 12), is: 3.2, hc: C('#dcfbff'), hs: C('#cbb27c'), ih: 1.7, sol: C('#ecd29a'), env: .55, nuit: 0 },
@@ -98,7 +99,7 @@ export function creerMonde(scene, leger) {
 
   let cible = AMBIANCES.matin, repere = null, palmes = false;
   return {
-    etat,
+    etat, sansOmbre() { soleil.castShadow = false; },
     ambiance(nom, rep) { cible = AMBIANCES[nom] || cible; repere = rep || null; palmes = rep === 'lome' || rep === 'abidjan'; },
     maj(d, dt, vit) {
       const k = 1 - Math.exp(-dt * 2.6); for (const c in etat) { if (etat[c].isColor) etat[c].lerp(cible[c], k); else if (etat[c].isVector3) etat[c].lerp(cible[c], k); else etat[c] += (cible[c] - etat[c]) * k; }
