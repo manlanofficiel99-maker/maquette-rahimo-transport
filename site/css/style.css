@@ -170,3 +170,4 @@ body{transition:background 1.2s}.avant-jour body{background:#0b1030;transition:n
   .vues,.villes{margin-top:10px}.vues button,.villes button{padding:0 9px;min-height:44px}.astuce{display:none}.equip li{padding:7px 0}.ville{margin-top:10px}.ville h3{font-size:1.15rem;margin:0}.arrets{margin-top:6px}.ville .prix{margin:4px 0 8px}.bord .actions{margin-top:10px}
 }
 @media(min-width:3000px) and (min-height:1600px){html{font-size:175%}}
+@media(max-width:820px) and (min-height:481px){.bord .carte{width:100%}}
