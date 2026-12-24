@@ -51,10 +51,10 @@ export async function lancerScene(canvas, { sobre }) {
     foc = L / H < 1.05 ? 80 : L / H > 2 ? 50 : 60; const mob = L / H < 1.05; sx = mob ? 0 : .08; sy = mob ? .17 : 0;
     cam.near = .06; cam.position.copy(pos); if (!sobre) { cam.position.y += Math.sin(t * 5.1) * .004 + Math.sin(t * 1.9) * .008; cam.position.z += Math.sin(t * 1.3) * .006; }
     cam.fov = foc; cam.lookAt(A.copy(cam.position).add(cib)); cam.setViewOffset(L, H, -sx * L, sy * H, L, H); cam.updateProjectionMatrix();
-    vit += ((sobre ? 0 : 1) - vit) * k; dist += vit * dt * 15; monde.maj(dist, net ? 10 : dt, vit); r.render(scene, cam);
+    cabine.userData.anime(t, cib.x < 0, sobre); vit += ((sobre ? 0 : 1) - vit) * k; dist += vit * dt * 15; monde.maj(dist, net ? 10 : dt, vit); r.render(scene, cam);
   }
   function image(dt, net) {
-    const int = plan === 'bord'; if (int !== dedans) { dedans = int; cabine.visible = int; bus.objet.visible = !int; net = true; cam.near = .3; }
+    const int = plan === 'bord'; if (int !== dedans) { dedans = int; cabine.visible = int; bus.objet.visible = !int; net = true; cam.near = .3; r.shadowMap.autoUpdate = !int; r.shadowMap.needsUpdate = true; }
     if (int) return abord(dt, net);
     if (ouvre && t > 1.9) { ouvre = false; monde.ambiance(PLANS[plan].a); document.documentElement.classList.remove('avant-jour'); }
     const q = PLANS[ouvre ? 'aube' : plan], mob = L / H < 1.05, k = net ? 1 : 1 - Math.exp(-dt * (premiere ? 1.25 : 2.5));
