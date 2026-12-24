@@ -1,0 +1,1 @@
+{ "name": "rahimo-site", "private": true, "scripts": { "build": "esbuild app.js --bundle --minify --format=iife --target=es2022 --loader:.png=dataurl --outfile=../site/js/app.js" }, "dependencies": { "three": "0.188.0" }, "devDependencies": { "esbuild": "0.28.2" } }
